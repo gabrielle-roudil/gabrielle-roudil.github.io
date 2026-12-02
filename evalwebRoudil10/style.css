@@ -1,0 +1,918 @@
+/* =====================================================
+   OLIVIA DEAN — Direction artistique "soul solaire"
+   Palette : crème, terracotta, mandarine, soleil, rose, vert sauge, prune
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,600&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap');
+
+:root
+{
+    --creme: #fbf0dd;
+    --papier: #fff8ec;
+    --terracotta: #c8553d;
+    --mandarine: #f28c28;
+    --soleil: #f6c453;
+    --rose: #ee6c9a;
+    --roseclair: #f9b3cc;
+    --vert: #3f7d4e;
+    --violet: #6a2c91;
+    --brun: #3b1f2b;
+    --accent: var(--terracotta);
+}
+*
+{
+    box-sizing: border-box;
+}
+html
+{
+    scroll-behavior: smooth;
+}
+body
+{
+    margin: 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--brun);
+    background-color: var(--creme);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(246,196,83,0.35) 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 60%, rgba(238,108,154,0.25) 0 160px, transparent 161px),
+        radial-gradient(circle at 15% 90%, rgba(63,125,78,0.18) 0 140px, transparent 141px);
+    background-attachment: fixed;
+}
+
+/* ---------- Animations ---------- */
+@keyframes monte
+{
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tourne
+{
+    to { transform: rotate(360deg); }
+}
+@keyframes flotte
+{
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes defile
+{
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+@keyframes lueur
+{
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242,140,40,0.6); }
+    50%      { box-shadow: 0 0 0 16px rgba(242,140,40,0); }
+}
+
+/* ---------- Navigation collante ---------- */
+.menu
+{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(59, 31, 43, 0.92);
+    backdrop-filter: blur(6px);
+}
+.menu a
+{
+    color: var(--creme);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.menu a:hover
+{
+    background: var(--soleil);
+    color: var(--brun);
+    transform: translateY(-3px);
+}
+
+/* ---------- Bandeau d'accueil (hero) ---------- */
+.hero
+{
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 70px 20px 90px;
+    color: white;
+    background: linear-gradient(160deg, var(--terracotta) 0%, var(--mandarine) 55%, var(--soleil) 100%);
+}
+.hero::before
+{
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,248,236,0.9), rgba(255,248,236,0) 70%);
+}
+.hero::after
+{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 50px;
+    background: var(--creme);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.disque
+{
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--rose) 0 16%, var(--soleil) 17% 21%, #1c1118 22% 100%),
+        repeating-radial-gradient(circle, #1c1118 0 3px, #2d1a26 4px 6px);
+    background-blend-mode: normal;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    animation: tourne 9s linear infinite;
+    position: relative;
+}
+.disque::after
+{
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 14px; height: 14px;
+    margin: -7px 0 0 -7px;
+    background: var(--creme);
+    border-radius: 50%;
+}
+.surtitre
+{
+    font-family: "Caveat", cursive;
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--papier);
+    animation: monte 0.8s ease both;
+}
+.montitre
+{
+    font-family: "Fraunces", "Times New Roman", serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    text-align: center;
+    margin: 10px auto 15px;
+    max-width: 900px;
+    color: white;
+    text-shadow: 3px 3px 0 rgba(59,31,43,0.35);
+    animation: monte 1s 0.15s ease both;
+}
+.accroche
+{
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    animation: monte 1s 0.3s ease both;
+}
+
+/* ---------- Boutons ---------- */
+.bouton
+{
+    display: inline-block;
+    margin: 6px;
+    padding: 13px 30px;
+    border-radius: 50px;
+    background: var(--brun);
+    color: var(--creme);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s, background 0.3s, color 0.3s;
+}
+.bouton:hover
+{
+    background: var(--creme);
+    color: var(--terracotta);
+    transform: translateY(-5px) rotate(-2deg) scale(1.06);
+}
+.bouton.clair
+{
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.bouton.clair:hover
+{
+    background: white;
+    color: var(--terracotta);
+}
+.bouton.pulse
+{
+    animation: lueur 2s infinite;
+}
+
+/* ---------- Bandeau défilant ---------- */
+.ticker
+{
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--brun);
+    color: var(--soleil);
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    padding: 12px 0;
+    transform: rotate(-1.2deg);
+    margin: 10px -10px 30px;
+}
+.ticker div
+{
+    display: inline-block;
+    animation: defile 28s linear infinite;
+}
+.ticker span
+{
+    padding: 0 22px;
+}
+
+/* ---------- Sections et titres ---------- */
+section
+{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+h1, h2
+{
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-thickness: 5px;
+    text-underline-offset: 9px;
+    margin: 30px 0 22px;
+}
+h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+h2 { font-size: 1.5rem; }
+.montitre
+{
+    text-decoration: none;
+}
+.roseclair
+{
+    color: var(--rose);
+    text-decoration-color: var(--roseclair);
+    text-decoration-line: underline;
+    text-align: center;
+}
+.vert
+{
+    color: var(--vert);
+    text-decoration-line: underline;
+    text-align: center;
+}
+.violet
+{
+    color: var(--violet);
+    text-decoration-line: underline;
+    text-align: center;
+}
+p
+{
+    max-width: 760px;
+    margin: 0 auto 18px;
+}
+
+.sous-titre-section
+{
+    font-family: "Fraunces", serif;
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 7px;
+}
+
+/* ---------- Carte de présentation ---------- */
+.carte-pres
+{
+    background: var(--papier);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 8px 8px 0 var(--roseclair);
+    border: 3px solid var(--brun);
+    transition: transform 0.4s;
+}
+.carte-pres:hover
+{
+    transform: translate(-4px, -4px);
+}
+.carte-pres p
+{
+    margin-bottom: 0;
+}
+
+/* ---------- Images : polaroid ---------- */
+.polaroid
+{
+    display: block;
+    margin: 25px auto;
+    padding: 12px 12px 40px;
+    max-width: 100%;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(59,31,43,0.3);
+    transform: rotate(-2.5deg);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.polaroid:hover
+{
+    transform: rotate(1deg) scale(1.04);
+    box-shadow: 0 24px 45px rgba(59,31,43,0.4);
+}
+.cadre
+{
+    text-align: center;
+}
+.flottant
+{
+    animation: flotte 6s ease-in-out infinite;
+}
+
+/* ---------- Vidéo ---------- */
+.cinema
+{
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 20px;
+    border: 5px solid var(--brun);
+    box-shadow: 10px 10px 0 var(--mandarine);
+    background: #1c1118;
+}
+
+/* ---------- Galerie (tableau) ---------- */
+.galerie
+{
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: var(--papier);
+    border: 4px solid var(--brun);
+    box-shadow: 10px 10px 0 var(--vert);
+}
+.galerie caption
+{
+    font-family: "Caveat", cursive;
+    font-size: 1.6rem;
+    color: var(--terracotta);
+    padding: 6px;
+}
+.galerie th
+{
+    background: var(--terracotta);
+    color: var(--papier);
+    border: 3px solid var(--brun);
+    padding: 12px;
+    font-family: "Fraunces", serif;
+    letter-spacing: 1px;
+}
+.galerie th:nth-child(2) { background: var(--mandarine); }
+.galerie th:nth-child(3) { background: var(--vert); }
+.galerie th:nth-child(4) { background: var(--violet); }
+.galerie td
+{
+    border: 3px solid var(--brun);
+    padding: 14px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: var(--roseclair);
+    transition: background 0.3s;
+}
+.galerie tr:nth-child(2) td
+{
+    background: var(--soleil);
+}
+.galerie td:hover
+{
+    background: var(--creme);
+}
+.galerie img
+{
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid white;
+    box-shadow: 0 6px 14px rgba(59,31,43,0.3);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+.galerie a:hover img
+{
+    transform: scale(1.18) rotate(-4deg);
+    box-shadow: 0 14px 26px rgba(59,31,43,0.5);
+}
+
+/* ---------- Liens partenaires : boutons ---------- */
+.partenaires
+{
+    text-align: center;
+}
+.partenaires a
+{
+    display: inline-block;
+    margin: 6px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    background: var(--violet);
+    color: var(--creme);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 0 #3f1a58;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+.partenaires a:hover
+{
+    background: var(--rose);
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #b04370;
+}
+
+/* ---------- Réseaux sociaux (bonus) ---------- */
+.titre-reseaux
+{
+    font-family: "Caveat", cursive;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--vert);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    text-align: center;
+}
+.reseaux
+{
+    text-align: center;
+}
+.reseaux img
+{
+    width: 64px;
+    height: 64px;
+    margin: 0 14px;
+    border-radius: 18px;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 6px 14px rgba(59,31,43,0.25);
+    transition: transform 0.35s;
+}
+.reseaux a:hover img
+{
+    transform: scale(1.3) rotate(-10deg);
+}
+
+/* ---------- Carte Google (bonus) ---------- */
+.titre-carte
+{
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+    text-align: center;
+}
+.carte
+{
+    text-align: center;
+}
+.carte iframe
+{
+    width: 100%;
+    max-width: 700px;
+    border: 5px solid var(--brun);
+    border-radius: 20px;
+    box-shadow: 10px 10px 0 var(--rose);
+}
+
+/* ---------- Signature ---------- */
+.signature
+{
+    text-align: right;
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    max-width: 960px;
+    padding: 20px;
+    color: var(--violet);
+}
+
+/* ---------- Pages détail des albums ---------- */
+body.a1 { --accent: var(--terracotta); }
+body.a2 { --accent: var(--mandarine); }
+body.a3 { --accent: var(--vert); }
+body.a4 { --accent: var(--violet); }
+
+.entete-album
+{
+    text-align: center;
+    padding: 50px 20px 30px;
+    background: linear-gradient(160deg, var(--accent), var(--soleil));
+}
+.titre-album
+{
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    color: white;
+    text-decoration: underline;
+    text-decoration-thickness: 6px;
+    text-decoration-color: var(--brun);
+    text-underline-offset: 10px;
+    text-align: center;
+    margin: 0;
+    text-shadow: 3px 3px 0 rgba(59,31,43,0.3);
+    animation: monte 0.9s ease both;
+}
+.centre
+{
+    text-align: center;
+}
+.centre img
+{
+    max-width: 380px;
+    width: 100%;
+    height: auto;
+    margin-top: 30px;
+    border: 6px solid white;
+    border-radius: 10px;
+    box-shadow: 12px 12px 0 var(--accent), 0 20px 40px rgba(59,31,43,0.35);
+    transition: transform 0.4s;
+    animation: monte 1s 0.2s ease both;
+}
+.centre img:hover
+{
+    transform: rotate(-2deg) scale(1.04);
+}
+.sous-titre
+{
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 7px;
+    text-align: left;
+    max-width: 760px;
+    margin: 28px auto 12px;
+}
+.contenu-album
+{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.retour
+{
+    text-align: center;
+}
+
+/* =====================================================
+   REFONTE RCN3 : logo, accroche, cartes, boutons
+   ===================================================== */
+
+/* ---------- Menu avec logo ---------- */
+.menu
+{
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+}
+.menu .liens
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.menu a.logo
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    color: var(--creme);
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0;
+    text-transform: none;
+    border-radius: 0;
+}
+.menu a.logo:hover
+{
+    background: none;
+    color: var(--soleil);
+    transform: none;
+}
+.rond-logo
+{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--rose), var(--mandarine));
+    color: white;
+    font-size: 0.95rem;
+    box-shadow: 0 0 0 3px var(--soleil);
+    transition: transform 0.5s;
+}
+.menu a.logo:hover .rond-logo
+{
+    transform: rotate(360deg);
+}
+.menu a.cta
+{
+    background: var(--mandarine);
+    color: var(--brun);
+}
+
+/* ---------- Marque dans le hero ---------- */
+.marque
+{
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 0 auto 6px;
+    color: var(--papier);
+}
+
+/* ---------- Chiffres clés ---------- */
+.stats
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin: -35px auto 10px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+.stat
+{
+    background: var(--papier);
+    border: 3px solid var(--brun);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    box-shadow: 6px 6px 0 var(--soleil);
+    transition: transform 0.3s;
+}
+.stat:hover
+{
+    transform: translateY(-6px) rotate(-1deg);
+}
+.stat strong
+{
+    display: block;
+    font-family: "Fraunces", serif;
+    font-size: 2rem;
+    color: var(--terracotta);
+}
+
+/* ---------- Présentation en deux colonnes ---------- */
+.duo
+{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+.duo p
+{
+    max-width: none;
+}
+.duo .cadre
+{
+    margin: 0;
+}
+
+/* ---------- Parcours (frise) ---------- */
+.chrono
+{
+    list-style: none;
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 0 0 0 26px;
+    border-left: 4px solid var(--rose);
+}
+.chrono li
+{
+    position: relative;
+    margin-bottom: 14px;
+    padding-left: 14px;
+}
+.chrono li::before
+{
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 7px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--soleil);
+    border: 3px solid var(--brun);
+}
+.chrono strong
+{
+    font-family: "Fraunces", serif;
+    color: var(--terracotta);
+}
+
+/* ---------- Cartes d'albums ---------- */
+.grille-albums
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 26px;
+    margin: 20px 0 40px;
+}
+.carte-album
+{
+    --accent-c: var(--terracotta);
+    display: flex;
+    flex-direction: column;
+    background: var(--papier);
+    border: 3px solid var(--brun);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--accent-c);
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+.carte-album:nth-child(2) { --accent-c: var(--mandarine); }
+.carte-album:nth-child(3) { --accent-c: var(--vert); }
+.carte-album:nth-child(4) { --accent-c: var(--violet); }
+.carte-album:hover
+{
+    transform: translateY(-10px) rotate(-1deg);
+    box-shadow: 12px 16px 0 var(--accent-c);
+}
+.vignette
+{
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-c), var(--soleil));
+}
+.vignette img
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+.carte-album:hover .vignette img
+{
+    transform: scale(1.12);
+}
+.carte-corps
+{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    padding: 16px;
+}
+.carte-corps h3
+{
+    font-family: "Fraunces", serif;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    margin: 0;
+}
+.carte-corps p
+{
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0;
+    max-width: none;
+}
+.etiquette
+{
+    align-self: flex-start;
+    background: var(--accent-c);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 30px;
+}
+.carte-corps .bouton
+{
+    align-self: flex-start;
+    margin: auto 0 0;
+    padding: 9px 20px;
+}
+
+/* ---------- Boutons de téléchargement et navigation ---------- */
+.actions
+{
+    text-align: center;
+}
+.bouton.rose
+{
+    background: var(--rose);
+    color: white;
+}
+.bouton.rose:hover
+{
+    background: var(--brun);
+    color: var(--soleil);
+}
+.navalbums
+{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 10px;
+}
+.navalbums .bouton
+{
+    margin: 0;
+}
+
+/* ---------- Pied de page ---------- */
+.pied
+{
+    background: var(--brun);
+    color: var(--creme);
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 24px 20px;
+    margin-top: 30px;
+}
+.pied a
+{
+    color: var(--soleil);
+    margin: 0 8px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px)
+{
+    .menu { justify-content: center; }
+    .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px)
+{
+    body { font-size: 1rem; }
+    .hero { padding: 50px 15px 80px; }
+    .disque { width: 120px; height: 120px; }
+    .galerie th, .galerie td { padding: 6px 3px; font-size: 0.72rem; }
+    .galerie img { max-width: 80px; border-width: 2px; }
+    .menu a { padding: 6px 10px; font-size: 0.7rem; }
+    .carte-pres { padding: 18px; }
+}
+
+/* ---------- Réseaux sociaux : pastilles ---------- */
+.reseaux .pastille
+{
+    display: inline-block;
+    margin: 6px;
+    padding: 10px 24px;
+    border-radius: 50px;
+    background: var(--vert);
+    color: var(--creme);
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #2a5535;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+.reseaux .pastille:nth-child(2n) { background: var(--terracotta); box-shadow: 0 5px 0 #8f3a28; }
+.reseaux .pastille:nth-child(3n) { background: var(--violet); box-shadow: 0 5px 0 #3f1a58; }
+.reseaux .pastille:hover
+{
+    transform: translateY(4px) rotate(-2deg);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+    color: white;
+}
